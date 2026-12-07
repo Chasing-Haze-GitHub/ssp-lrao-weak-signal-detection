@@ -1,0 +1,80 @@
+{
+  "exp_a_asymmetric_gmm": {
+    "params": {
+      "eps": 0.25,
+      "mu1": -1.0,
+      "sigma1": 0.35,
+      "mu2": 3.0,
+      "sigma2": 2.0
+    },
+    "lfi_ratio_odd_bias_false": 0.7831,
+    "lfi_ratio_free_bias_true": 0.9904,
+    "weighted_score_corr_odd": 0.8878,
+    "weighted_score_corr_free": 0.9981,
+    "aucs": {
+      "Asymptotic Rao Opt.": 0.9254,
+      "CNN (bias=True) + LRao": 0.9187,
+      "Odd CNN (bias=False) + LRao": 0.879,
+      "Sign (Laplace) + GLRT": 0.5005,
+      "Gaussian GLRT": 0.5355
+    }
+  },
+  "exp_b_nonstationary_cauchy": {
+    "kappas": [
+      1.0,
+      2.0,
+      4.0,
+      8.0
+    ],
+    "nominal_fpr": 0.05,
+    "ratio_stat_dft": [
+      0.9727,
+      1.0136,
+      1.2309,
+      1.491
+    ],
+    "ratio_ns": [
+      0.9937,
+      1.0003,
+      1.0003,
+      1.0001
+    ],
+    "fpr_stat": [
+      0.0424,
+      0.0736,
+      0.172,
+      0.28
+    ],
+    "fpr_ns": [
+      0.0472,
+      0.0488,
+      0.05,
+      0.0524
+    ],
+    "auc_rao": [
+      0.9254,
+      0.9254,
+      0.9254,
+      0.9254
+    ],
+    "auc_stat": [
+      0.904,
+      0.8776,
+      0.8625,
+      0.873
+    ],
+    "auc_ns": [
+      0.9047,
+      0.8965,
+      0.901,
+      0.8878
+    ],
+    "auc_gauss": [
+      0.5123,
+      0.4963,
+      0.511,
+      0.5023
+    ]
+  },
+  "runtime_sec": 184.9
+}
