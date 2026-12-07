@@ -20,12 +20,20 @@
 
 - IID Cauchy 纯噪声训练下，CNN 学得的非单调重降映射与解析 score $\frac{2u}{1+u^2}$ 相关系数达 **`0.9997`**。
 
+## 假设边界拓展实验（对称性 & 平稳性压力测试与修复）
+
+![Stress Tests Extensions](simulation/results/fig3_stress_tests_extensions.png)
+
+- **实验 A（打破对称假设 — 零均值偏态 GMM）**：论文 `bias=False` 奇函数约束受限于原点对称（`LFI/FI=0.78`, `AUC=0.879`）；放开 `bias=True` 后精确复原非对称 score（**`r=0.998`, `LFI/FI=0.990`, `AUC=0.919`**，逼近 Rao 理论界 `0.925`）。
+- **实验 B（打破平稳假设 — 突发 Cauchy 噪声 $\kappa=1\to 8$）**：静止频域 DFT-LRao 的 5% 名义阈值实际虚警率从 `4.2%` 飙升至 **`28.0%`**（CFAR 彻底失效）；改用**时域异方差 LRao**（逐时刻鲁棒归一化 + 对角协方差）后全范围稳锁 CFAR（**`4.7%–5.2%`**）、`LFI/FI≈1.00` 且 AUC 保持 `0.89–0.91`。
+
 ## 快速运行
 
 ```bash
 pip install -r requirements.txt
-python -u simulation/reproduce_lrao_cauchy.py   # 复现仿真并生成 results/
-python simulation/build_upgraded_pptx.py        # 重建升级版 16 页 PPT
+python -u simulation/reproduce_lrao_cauchy.py   # 核心复现与基线消融
+python -u simulation/run_extensions.py          # 非对称/非平稳假设压力测试
+python simulation/build_upgraded_pptx.py        # 重建升级版 17 页 PPT
 ```
 
 ## 协作者直接推送（无需 PR）

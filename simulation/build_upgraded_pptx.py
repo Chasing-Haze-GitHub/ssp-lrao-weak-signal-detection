@@ -1,4 +1,4 @@
-"""Build LRao弱信号检测论文汇报_升级版.pptx (16 slides) from the original 15-slide deck and simulation figures."""
+"""Build LRao弱信号检测论文汇报_升级版.pptx (17 slides) from the original 15-slide deck and simulation figures."""
 
 import os
 from PIL import Image
@@ -14,6 +14,7 @@ ORIG_PPTX = os.path.join(PROJECT_DIR, "LRao弱信号检测论文汇报.pptx")
 OUT_PPTX = os.path.join(PROJECT_DIR, "LRao弱信号检测论文汇报_升级版.pptx")
 FIG1_PATH = os.path.join(PROJECT_DIR, "simulation", "results", "fig1_cauchy_reproduction.png")
 FIG2_PATH = os.path.join(PROJECT_DIR, "simulation", "results", "fig2_extension_baselines_score.png")
+FIG3_PATH = os.path.join(PROJECT_DIR, "simulation", "results", "fig3_stress_tests_extensions.png")
 
 C_PRIMARY, C_DARK_NAVY = RGBColor(0x1E, 0x4F, 0xA8), RGBColor(0x0E, 0x3F, 0x8C)
 C_LIGHT_BLUE, C_SOFT_CARD = RGBColor(0xE8, 0xEF, 0xF8), RGBColor(0xF7, 0xF9, 0xFC)
@@ -128,7 +129,47 @@ def build_extension_slide(prs):
         add_box(s, x + 0.16, 5.84, 3.48, 0.98, body, 10.5, False, bc)
 
     add_box(s, 0.75, 7.00, 7.0, 0.22, "本组拓展仿真结果 · simulation/reproduce_lrao_cauchy.py", 10.5, False, C_MUTED)
-    add_box(s, 11.90, 7.00, 0.68, 0.22, "11 / 16", 11.25, True, C_PRIMARY, PP_ALIGN.RIGHT)
+    add_box(s, 11.90, 7.00, 0.68, 0.22, "11 / 17", 11.25, True, C_PRIMARY, PP_ALIGN.RIGHT)
+
+
+def build_stress_test_slide(prs):
+    s = prs.slides.add_slide(prs.slide_layouts[0])
+    add_rect(s, 0, 0, 13.333, 7.5, C_WHITE)
+    add_rect(s, 0, 0, 13.333, 0.08, C_PRIMARY)
+
+    badge = add_card(s, 0.75, 0.46, 0.38, 0.30, C_PRIMARY, border=None, radius=0.18)
+    tf = badge.text_frame
+    tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+    tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+    tf.paragraphs[0].alignment = PP_ALIGN.CENTER
+    r = tf.paragraphs[0].add_run()
+    r.text, r.font.name, r.font.size, r.font.bold, r.font.color.rgb = "04", FONT, Pt(11.25), True, C_WHITE
+
+    add_box(s, 1.24, 0.49, 2.8, 0.26, "拓展压力测试与改进", 12, True, C_PRIMARY)
+    add_box(s, 0.75, 0.84, 11.83, 0.45, "假设边界测试：打破“对称”与“平稳”假设的失效与修复", 23.0, True, C_TITLE)
+    add_rect(s, 0.75, 1.36, 11.83, 0.012, C_BORDER)
+
+    # Left large 4-panel figure card
+    add_card(s, 0.75, 1.48, 7.62, 5.40, C_WHITE, radius=0.03)
+    add_fitted_pic(s, FIG3_PATH, 0.75, 1.48, 7.62, 5.40, pad=0.05)
+
+    # Right 3 stacked insight cards
+    rx, rw = 8.55, 4.03
+    rcards = [
+        (1.48, 1.72, C_LIGHT_BLUE, C_BORDER, C_PRIMARY, C_BODY, "实验 A · 打破对称（零均值偏态 GMM）",
+         "论文奇函数约束 (bias=False) 强行对称产生伪峰，LFI/FI 仅 0.78（AUC 0.879）；放开 bias=True 后精确复原非对称 score（r=0.998, LFI/FI=0.99, AUC 0.919 逼近 Rao 界 0.925）。"),
+        (3.32, 1.72, C_SOFT_CARD, C_BORDER, C_TITLE, C_BODY, "实验 B · 打破平稳（突发 Cauchy 噪声）",
+         "当噪声突发跳变 κ=1→8 时，静止频域 DFT-LRao 因错估非 Toeplitz 协方差，名义 LFI 虚高至 1.49，5% 阈值下实际虚警率飙升至 28.0%（CFAR 彻底失效）且 AUC 下降。"),
+        (5.16, 1.72, C_DARK_NAVY, None, C_WHITE, C_WHITE, "改进验证 · 时域异方差 LRao 修复",
+         "改用纯噪声逐时刻鲁棒归一化 + 时域对角协方差 LRao，全范围 κ=1..8 稳锁 CFAR（4.7%–5.2%）与 LFI/FI≈1.00，AUC 维持 0.89–0.91。"),
+    ]
+    for y, h, bg, bd, tc, bc, title, body in rcards:
+        add_card(s, rx, y, rw, h, bg, border=bd)
+        add_box(s, rx + 0.16, y + 0.12, rw - 0.32, 0.28, title, 12.0, True, tc)
+        add_box(s, rx + 0.16, y + 0.44, rw - 0.32, h - 0.52, body, 10.5, False, bc)
+
+    add_box(s, 0.75, 7.00, 7.2, 0.22, "本组假设边界压力测试与修复验证 · simulation/run_extensions.py", 10.5, False, C_MUTED)
+    add_box(s, 11.90, 7.00, 0.68, 0.22, "12 / 17", 11.25, True, C_PRIMARY, PP_ALIGN.RIGHT)
 
 
 def main():
@@ -140,8 +181,8 @@ def main():
     for idx, txt in [
         (3, "从问题建模与统计理论，到核心方法、自主复现拓展与课程总结"),
         (26, "自主复现、拓展仿真与实测结果"),
-        (27, "AR(3) Cauchy 复现 · 多检测器对比与 Score 可视化 · 真实磁传感器数据"),
-        (28, "P10–13"), (34, "P14–15"),
+        (27, "AR(3) Cauchy 复现 · 基线消融与 Score · 非对称/非平稳压力测试 · 实测磁数据"),
+        (28, "P10–14"), (34, "P15–16"),
     ]:
         set_text(s2.shapes[idx], txt)
 
@@ -223,9 +264,9 @@ def main():
     s13 = prs.slides[12]
     set_text(s13.shapes[5], "四个课程要求，逐条对应到理论与自研实验")
     s13.shapes[23].height = Inches(1.08)
-    set_text(s13.shapes[23], "自主 PyTorch 复现 AR(3) Cauchy 仿真（N=128/1024），新增 6 类检测器对比、k=1 消融及 score 可视化（r=0.9997），并结合论文实测磁数据。")
+    set_text(s13.shapes[23], "PyTorch 自主复现 AR(3) Cauchy（N=128/1024），完成 6 检测器对比、k=1 消融、score 可视化，及非对称/非平稳压力测试与修复验证。")
     s13.shapes[24].top = Inches(3.26)
-    set_text(s13.shapes[24], "对应 P10–13")
+    set_text(s13.shapes[24], "对应 P10–14")
     set_text(s13.shapes[29], "Fisher 信息与 CRLB、中心/非中心卡方分布、Neyman-Pearson 检验、Toeplitz 协方差 DFT 近似、频率派局部最优线性无偏估计（LBLUE）与弱相关 CLT。")
 
     s14 = prs.slides[13]
@@ -234,27 +275,32 @@ def main():
     replace_sub(s14, "Sec. 6", "Sec. IV")
 
     s15 = prs.slides[14]
+    set_text(s15.shapes[7], "① 非平稳且强相关噪声下，如何兼顾时变协方差与高维求逆代价？\n② 网络学到的 score 变换能否迁移到不同传感器？")
     set_text(s15.shapes[14], "github.com/jonaslindenberger/LRao-detector")
-    set_text(s15.shapes[15], "官方 5 个 notebook + 本组 simulation/ 复现代码")
+    set_text(s15.shapes[15], "官方 5 个 notebook + 本组 simulation/ 复现与拓展代码")
     s15.shapes[16].height = Inches(1.42)
     set_text(s15.shapes[17], "复现与图片来源")
     s15.shapes[18].height, s15.shapes[18].text_frame.word_wrap = Inches(0.82), True
-    set_text(s15.shapes[18], "P10–11 为本组 PyTorch 复现与拓展仿真图；其余方法示意与实测图引自原论文。")
+    set_text(s15.shapes[18], "P10–12 为本组 PyTorch 复现与拓展压力测试图；其余示意与实测图引自原论文。")
 
-    # Insert new Slide 11 after Slide 10 and renumber 01/16 .. 16/16
+    # Insert new Slide 11 & Slide 12 after Slide 10 and renumber 01/17 .. 17/17
     build_extension_slide(prs)
+    build_stress_test_slide(prs)
     sld_lst = prs.slides._sldIdLst
-    el = sld_lst[15]
-    sld_lst.remove(el)
-    sld_lst.insert(10, el)
+    el11, el12 = sld_lst[15], sld_lst[16]
+    sld_lst.remove(el11)
+    sld_lst.remove(el12)
+    sld_lst.insert(10, el11)
+    sld_lst.insert(11, el12)
 
+    total = len(prs.slides)
     for idx, slide in enumerate(prs.slides, 1):
         for sh in slide.shapes:
-            if sh.has_text_frame and sh.text.strip().endswith(("/ 15", "/ 16")):
-                set_text(sh, f"{idx:02d} / 16")
+            if sh.has_text_frame and sh.text.strip().endswith(("/ 15", "/ 16", "/ 17")):
+                set_text(sh, f"{idx:02d} / {total:02d}")
 
     prs.save(OUT_PPTX)
-    print(f"Saved 16-slide deck: {OUT_PPTX}")
+    print(f"Saved {total}-slide deck: {OUT_PPTX}")
 
 
 if __name__ == "__main__":

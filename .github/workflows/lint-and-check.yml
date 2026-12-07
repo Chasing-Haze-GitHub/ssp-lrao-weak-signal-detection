@@ -12,16 +12,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: python -m py_compile simulation/reproduce_lrao_cauchy.py simulation/build_upgraded_pptx.py
+      - run: python -m py_compile simulation/reproduce_lrao_cauchy.py simulation/run_extensions.py simulation/build_upgraded_pptx.py
       - run: |
           python -c "
           import json, pathlib, re
           for p in pathlib.Path('simulation').glob('*.py'):
               assert not re.search(r'[A-Za-z]:\\\\|/Users/|/home/', p.read_text(encoding='utf-8')), p
-          for f in ['README.md', 'AGENTS.md', 'simulation/results/metrics_summary.json',
+          for f in ['README.md', 'AGENTS.md',
+                    'simulation/results/metrics_summary.json',
+                    'simulation/results/extension_metrics.json',
                     'simulation/results/fig1_cauchy_reproduction.png',
-                    'simulation/results/fig2_extension_baselines_score.png']:
+                    'simulation/results/fig2_extension_baselines_score.png',
+                    'simulation/results/fig3_stress_tests_extensions.png']:
               assert pathlib.Path(f).exists(), f
           d = json.loads(pathlib.Path('simulation/results/metrics_summary.json').read_text(encoding='utf-8'))
+          e = json.loads(pathlib.Path('simulation/results/extension_metrics.json').read_text(encoding='utf-8'))
           assert d['iid_score_correlation'] > 0.99
+          assert e['exp_a_asymmetric_gmm']['weighted_score_corr_free'] > 0.99
           "
