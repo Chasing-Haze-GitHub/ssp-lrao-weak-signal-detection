@@ -1,0 +1,49 @@
+{
+  "ar_coeffs": [
+    1.0,
+    -1.1493895497135016,
+    0.6271032073137761,
+    -0.19662500000000002
+  ],
+  "sigma_rob": 5.1279096603393555,
+  "n_params_k5": 2200,
+  "cal_lfi_ratio": {
+    "cnn_k5_N128": 0.8786,
+    "cnn_k5_N1024": 0.8853,
+    "scalar_k1_N128": 0.119,
+    "scalar_k1_N1024": 0.1202,
+    "iid_cauchy_final": 1.0295
+  },
+  "iid_score_correlation": 0.9997,
+  "snrs_N128_dB": [
+    -29.89,
+    -27.46,
+    -25.3,
+    -23.48,
+    -21.93
+  ],
+  "snrs_N1024_dB": [
+    -38.94,
+    -36.51,
+    -34.35,
+    -32.53,
+    -30.98
+  ],
+  "aucs_N128_mid_snr": {
+    "Asymptotic Rao Opt.": 0.9186,
+    "CNN (k=5) + LRao": 0.8683,
+    "Scalar NN (k=1) + LRao": 0.5848,
+    "Limiter (3σ) + GLRT": 0.552,
+    "Sign (Laplace) + GLRT": 0.6027,
+    "Gaussian GLRT": 0.509
+  },
+  "aucs_N1024_mid_snr": {
+    "Asymptotic Rao Opt.": 0.9186,
+    "CNN (k=5) + LRao": 0.8884,
+    "Scalar NN (k=1) + LRao": 0.5948,
+    "Limiter (3σ) + GLRT": 0.536,
+    "Sign (Laplace) + GLRT": 0.5764,
+    "Gaussian GLRT": 0.5161
+  },
+  "runtime_sec": 434.0
+}
