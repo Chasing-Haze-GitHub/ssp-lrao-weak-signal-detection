@@ -1,0 +1,61 @@
+name: Repo Quality & Standards Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check Python syntax
+        run: |
+          python -m py_compile simulation/reproduce_lrao_cauchy.py simulation/build_upgraded_pptx.py
+
+      - name: Guard against hardcoded local paths
+        run: |
+          python -c "
+          import pathlib, re, sys
+          bad = []
+          for p in pathlib.Path('simulation').glob('*.py'):
+              txt = p.read_text(encoding='utf-8')
+              if re.search(r'[A-Za-z]:\\\\|/Users/|/home/', txt):
+                  bad.append(str(p))
+          if bad:
+              print('ERROR: Hardcoded local path detected in:', bad)
+              sys.exit(1)
+          print('OK: No hardcoded local paths found.')
+          "
+
+      - name: Verify metrics_summary.json schema & required governance docs
+        run: |
+          python -c "
+          import json, pathlib
+          required = [
+              'README.md',
+              'AGENTS.md',
+              'CONTRIBUTING.md',
+              'docs/AI_DEVELOPMENT_GUIDE.md',
+              'docs/MULTI_AGENT_WORKFLOW.md',
+              'docs/GIT_COMMIT_CONVENTIONS.md',
+              'simulation/results/metrics_summary.json',
+              'simulation/results/fig1_cauchy_reproduction.png',
+              'simulation/results/fig2_extension_baselines_score.png',
+          ]
+          missing = [f for f in required if not pathlib.Path(f).exists()]
+          assert not missing, f'Missing required files: {missing}'
+          data = json.loads(pathlib.Path('simulation/results/metrics_summary.json').read_text(encoding='utf-8'))
+          for key in ['ar_coeffs', 'cal_lfi_ratio', 'iid_score_correlation', 'aucs_N128_mid_snr', 'aucs_N1024_mid_snr']:
+              assert key in data, f'Missing metric key: {key}'
+          print('OK: All required files and metrics validated.')
+          "
