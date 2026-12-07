@@ -14,7 +14,7 @@
 | **Presentation Agent（汇报与可视化）** | 维护 PPT 构建脚本、排版修正、渲染 PNG 视觉审查 | `simulation/build_upgraded_pptx.py`, `*_升级版.pptx` | 不篡改仿真原始数据与指标 |
 | **QA / Verifier Agent（独立验收）** | 独立运行复现脚本、核对数值一致性、审查 PPT 渲染图与 Git Diff | 只读运行测试与输出验收报告 | 不自行“静默修复”跳过上报 |
 
-> **单一写者原则（Single-Writer Rule）**：同一时刻，任何文件只允许归属一个活跃 Agent 写入。若必须多人并行修改同仓库，必须启用独立 Git Worktree 或特性分支（`agent/<role>/<task>`）。
+> **单一写者原则（Single-Writer Rule）**：同一时刻，任何文件只允许归属一个活跃 Agent 写入，从源头避免多人/多 Agent 直接推送 `main` 时产生冲突。
 
 ---
 
@@ -34,8 +34,8 @@ Coordinator 下发任务时必须明确 4 项要素：
 3. **Interface Contract**：输入/输出数据结构（例如 `metrics_summary.json` 的键名与图幅比例）；
 4. **Done Criteria**：明确的验证命令与通过标准。
 
-### Phase 2 — 隔离执行（Isolated Execution）
-- 涉及代码或构建并发的 Agent 应在独立分支（如 `feat/sim-nonstationary`）或隔离工作副本中开发，避免污染 `main`。
+### Phase 2 — 分工执行（Isolated Execution）
+- 各角色只在各自归属的文件路径内修改（避免同时编辑同一文件），完成后执行本地自测。
 - 仿真产物必须落盘为结构化文件（如 `metrics_summary.json` + 固定文件名 PNG），下游 Presentation Agent 只读取结构化产物，不从聊天记录里手抄数字。
 
 ### Phase 3 — 独立交叉验收（Cross-Verification）
@@ -44,9 +44,9 @@ Coordinator 下发任务时必须明确 4 项要素：
   2. PPT 中每个数字与 `metrics_summary.json` 及论文原文 100% 一致；
   3. 渲染出的全部 PPT 页面无排版瑕疵。
 
-### Phase 4 — 集成与推送（Integration）
-- 仅在验收通过后，由 Coordinator 统一整理原子提交并推送到远端仓库。
-- 发现冲突时优先以“重新基于最新 `main` 变基/合并 + 重新运行验证门禁”解决，严禁盲目覆盖他人改动。
+### Phase 4 — 集成与直推（Direct Push to `main`）
+- **无需提交 PR**：验收通过后，由 Coordinator（或负责该模块的协作者）执行 `git pull --rebase origin main`，按原子提交直接 `git push origin main`。
+- 发现冲突时本地解决并重新跑通验证门禁后再推送，严禁 `force push`。
 
 ---
 

@@ -60,5 +60,5 @@ python simulation/build_upgraded_pptx.py
 ## 4. 变更后的标准收尾流程
 
 1. 核对 `git status` 与 `git diff`，确认无临时文件、缓存或误改文件混入。
-2. 严格按照 [docs/GIT_COMMIT_CONVENTIONS.md](docs/GIT_COMMIT_CONVENTIONS.md) 的 Conventional Commits 格式拆分为原子提交。
-3. 若由多 Agent 协同完成，需按 [docs/MULTI_AGENT_WORKFLOW.md](docs/MULTI_AGENT_WORKFLOW.md) 完成跨角色交叉验证与交接摘要后再合并推送。
+2. 先 `git pull --rebase origin main`，再严格按照 [docs/GIT_COMMIT_CONVENTIONS.md](docs/GIT_COMMIT_CONVENTIONS.md) 的 Conventional Commits 格式拆分为原子提交并**直接 `git push origin main`（无需提 PR）**。
+3. 若由多 Agent 协同完成，需按 [docs/MULTI_AGENT_WORKFLOW.md](docs/MULTI_AGENT_WORKFLOW.md) 完成跨角色交叉验证与交接摘要后再推送。

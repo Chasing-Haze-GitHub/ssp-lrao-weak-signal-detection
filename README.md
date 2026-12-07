@@ -60,8 +60,8 @@
 │   ├── MULTI_AGENT_WORKFLOW.md                # 多 Agent 协作规范（角色边界、隔离与交叉验收）
 │   └── GIT_COMMIT_CONVENTIONS.md              # Git 提交与分支规范（Conventional Commits）
 ├── .github/
-│   ├── PULL_REQUEST_TEMPLATE.md               # PR 验收模板
 │   └── workflows/lint-and-check.yml           # 自动化语法、路径与指标完整性检查
+├── 汇报讲稿与答辩指南.md                       # 汇报逐页讲稿与答辩 Q&A 指南
 └── simulation/
     ├── reproduce_lrao_cauchy.py               # 复现与拓展仿真主脚本（PyTorch）
     ├── build_upgraded_pptx.py                 # 升级版 PPT 自动化构建脚本
@@ -96,4 +96,4 @@ python simulation/build_upgraded_pptx.py
 - **AI 开发详细规范**：[docs/AI_DEVELOPMENT_GUIDE.md](docs/AI_DEVELOPMENT_GUIDE.md)
 - **多 Agent 协作协议**：[docs/MULTI_AGENT_WORKFLOW.md](docs/MULTI_AGENT_WORKFLOW.md)
 - **Git 提交与分支规范**：[docs/GIT_COMMIT_CONVENTIONS.md](docs/GIT_COMMIT_CONVENTIONS.md)
-- **贡献与 PR 流程**：[CONTRIBUTING.md](CONTRIBUTING.md)
+- **贡献与极简推送指南（无需 PR）**：[CONTRIBUTING.md](CONTRIBUTING.md)

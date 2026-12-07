@@ -63,15 +63,22 @@ docs(governance): define AI development, multi-agent workflow, and git standards
 
 ---
 
-## 2. 分支管理策略
+## 2. 极简推送策略（Direct-to-Main，无需 PR）
 
-| 分支模式 | 用途与规则 |
-| :--- | :--- |
-| `main` | 稳定主分支，任何时刻均应可复现、可演示、CI 通过。禁止直接 `force push`。 |
-| `feat/<topic>` | 新增仿真实验、拓展噪声模型或新章节内容（如 `feat/nonstationary-noise`）。 |
-| `fix/<topic>` | 修复特定 Bug 或汇报内容纠错（如 `fix/slide10-layout`）。 |
-| `docs/<topic>` | 文档与规范更新。 |
-| `agent/<role>/<task>` | 多 Agent 并行开发时的专属隔离分支，验收通过后通过 PR/Squash 合并入 `main`。 |
+本仓库为轻量小组课题协作，**不强制开分支、无需提交 PR**，协作者直接向 `main` 推送即可：
+
+```bash
+# 每次推送前的标准 3 行命令
+git pull --rebase origin main
+git add <files>
+git commit -m "<type>(<scope>): <subject>"
+git push origin main
+```
+
+- **默认主干直推**：日常新增仿真、修改讲稿、调整 PPT 或文档，直接提交并 `git push origin main`。
+- **先拉后推**：推送前执行 `git pull --rebase origin main`，避免无意义的 merge commit 与覆盖冲突。
+- **禁止 `force push`**：任何情况下不对 `main` 执行 `git push --force`。
+- **可选临时分支**：仅在做高风险大重构或多人同时修改同一脚本时，可按需临时建分支，本地合并后直接推送 `main`。
 
 ---
 
@@ -88,8 +95,6 @@ docs(governance): define AI development, multi-agent workflow, and git standards
 
 ---
 
-## 4. AI 协作声明（Co-Author / Metadata）
+## 4. AI 协作声明（可选）
 
-当提交包含 AI Agent 实质性协助编写的代码或实验分析时，建议在 Commit 正文/脚注或 PR 描述中如实标注：
-- 涉及哪些模块的 AI 辅助；
-- 完成了哪些实测验证命令（确保所有 AI 产出均经过真实执行与人工/独立核验）。
+当提交包含 AI Agent 实质性协助编写的代码或实验分析时，可在 Commit 正文中简短注明验证命令与关键结果（无需额外流程）。
