@@ -6,7 +6,7 @@ Single source of truth for AI agents working on this repo (Paper: *Detection of 
 - `simulation/reproduce_lrao_cauchy.py` — AR(3) Cauchy LRao reproduction, 6-detector ROC, `k=1` ablation, IID Cauchy score.
 - `simulation/run_extensions.py` — Assumption stress tests & fixes: asymmetric GMM (`bias=False/True`) & non-stationary burst Cauchy (CFAR + AUC).
 - `simulation/results/` — `fig1_cauchy_reproduction.png`, `fig2_extension_baselines_score.png`, `fig3_stress_tests_extensions.png`, `metrics_summary.json`, `extension_metrics.json`.
-- `simulation/build_upgraded_pptx.py` — Rebuilds `LRao弱信号检测论文汇报_升级版.pptx` (17 slides) from read-only `LRao弱信号检测论文汇报.pptx`.
+- `simulation/build_upgraded_pptx.py` — Builds `LRao弱信号检测论文汇报_升级版.pptx` (17 slides, Modern Scientific Editorial style) from `simulation/results/` + `simulation/assets/` (extracted paper Figs. 2, 4, 7).
 - `2603.01737v1.pdf`, `汇报讲稿与答辩指南.md` — Reference paper & speaker notes.
 
 ## AI Dev Rules
